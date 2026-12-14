@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UniNexus — исследовательские проекты университета</title>
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #ffffff;
+        --ink: #12302f;
+        --muted: #4f6663;
+        --line: #d6dcd6;
+        --accent: #0f5c58;
+        --accent-ink: #ffffff;
+        --signal: #d98a0b;
+        --chip: #e3ebe7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1b1a;
+          --surface: #162726;
+          --ink: #e8efec;
+          --muted: #9db3ae;
+          --line: #2b4240;
+          --accent: #4fc3b8;
+          --accent-ink: #06201e;
+          --signal: #f0b04a;
+          --chip: #1f3634;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.15;
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--signal);
+        outline-offset: 2px;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      header .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-family: Georgia, serif;
+        font-size: 22px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      nav a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: var(--muted);
+      }
+      nav a:hover {
+        color: var(--ink);
+      }
+      .hero {
+        padding: 72px 0 48px;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 6vw, 58px);
+        max-width: 15em;
+      }
+      .hero p {
+        max-width: 34em;
+        color: var(--muted);
+        font-size: 19px;
+        margin: 20px 0 28px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 6px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        text-decoration: none;
+        font-weight: 600;
+        border: 2px solid var(--accent);
+      }
+      .btn.alt {
+        background: transparent;
+        color: var(--ink);
+        border-color: var(--line);
+        margin-left: 8px;
+      }
+      section {
+        padding: 48px 0;
+      }
+      section > .wrap > h2 {
+        font-size: clamp(26px, 4vw, 34px);
+        margin-bottom: 8px;
+      }
+      .lead {
+        color: var(--muted);
+        margin: 0 0 24px;
+        max-width: 40em;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .filters button {
+        font: inherit;
+        font-size: 15px;
+        padding: 7px 16px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        background: var(--chip);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .filters button[aria-pressed="true"] {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card h3 {
+        font-size: 21px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+      .status {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--signal);
+      }
+      .tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .tags span {
+        font-size: 13.5px;
+        background: var(--chip);
+        padding: 2px 10px;
+        border-radius: 99px;
+      }
+      .roles {
+        font-size: 15px;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+        margin-top: auto;
+      }
+      .hidden {
+        display: none;
+      }
+      .steps {
+        counter-reset: s;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 14px;
+      }
+      .steps li {
+        counter-increment: s;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px 20px 16px 64px;
+        position: relative;
+      }
+      .steps li::before {
+        content: counter(s);
+        position: absolute;
+        left: 18px;
+        top: 14px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--accent-ink);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      .steps b {
+        display: block;
+      }
+      .steps span {
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+      .who {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 14px;
+      }
+      .who div {
+        border-left: 4px solid var(--accent);
+        padding: 4px 0 4px 14px;
+      }
+      .who b {
+        display: block;
+      }
+      .who span {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#">UniNexus</a>
+        <nav>
+          <a href="#projects">Проекты</a><a href="#how">Как это работает</a
+          ><a href="#roles">Роли</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="wrap">
+          <h1>Найдите проект и команду в своём университете</h1>
+          <p>
+            Единое место, где студенты и преподаватели публикуют
+            исследовательские и практические проекты, собирают команды и
+            показывают, как идёт работа.
+          </p>
+          <a class="btn" href="#projects">Смотреть проекты</a
+          ><a class="btn alt" href="#how">Как подать проект</a>
+        </div>
+      </div>
+
+      <section id="projects">
+        <div class="wrap">
+          <h2>Открытые проекты</h2>
+          <p class="lead">
+            Это примеры карточек. В готовой платформе они будут браться из базы
+            данных.
+          </p>
+          <div class="filters" role="group" aria-label="Фильтр по статусу">
+            <button type="button" data-f="all" aria-pressed="true">Все</button>
+            <button type="button" data-f="recruiting" aria-pressed="false">
+              Идёт набор
+            </button>
+            <button type="button" data-f="progress" aria-pressed="false">
+              В работе
+            </button>
+            <button type="button" data-f="done" aria-pressed="false">
+              Завершены
+            </button>
+          </div>
+          <div class="grid">
+            <article class="card" data-s="recruiting">
+              <span class="status">Идёт набор</span>
+              <h3>Чат-бот для абитуриентов</h3>
+              <p>
+                Бот отвечает на вопросы о поступлении на сайте и в Telegram.
+              </p>
+              <div class="tags"><span>#AI</span><span>Python</span></div>
+              <div class="roles">Нужны: Backend (2), UI/UX (1)</div>
+            </article>
+            <article class="card" data-s="recruiting">
+              <span class="status">Идёт набор</span>
+              <h3>Карта горных пастбищ Чуйской области</h3>
+              <p>
+                Сбор и визуализация данных о состоянии пастбищ вместе с кафедрой
+                экологии.
+              </p>
+              <div class="tags">
+                <span>#Экология</span><span>Data Analysis</span>
+              </div>
+              <div class="roles">Нужны: Аналитик данных (1), Frontend (1)</div>
+            </article>
+            <article class="card" data-s="progress">
+              <span class="status">В работе</span>
+              <h3>Мобильное приложение расписания</h3>
+              <p>
+                Расписание занятий и уведомления об изменениях для студентов
+                факультета.
+              </p>
+              <div class="tags"><span>#IT</span><span>React Native</span></div>
+              <div class="roles">Команда набрана: 5 человек</div>
+            </article>
+            <article class="card" data-s="done">
+              <span class="status">Завершён</span>
+              <h3>Анализ спроса на местные товары</h3>
+              <p>
+                Исследование рынка с рекомендациями для малого бизнеса региона.
+              </p>
+              <div class="tags">
+                <span>#Экономика</span><span>Исследование</span>
+              </div>
+              <div class="roles">Участвовали: 4 человека</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="wrap">
+          <h2>Как подать проект</h2>
+          <p class="lead">
+            Проект проходит проверку, прежде чем попасть в каталог.
+          </p>
+          <ol class="steps">
+            <li>
+              <b>Заполните заявку</b
+              ><span
+                >Название, цель, категория и нужные специалисты. Можно выбрать
+                научного руководителя.</span
+              >
+            </li>
+            <li>
+              <b>Руководитель подтверждает</b
+              ><span
+                >Преподаватель смотрит научное направление и соглашается вести
+                проект или возвращает на доработку.</span
+              >
+            </li>
+            <li>
+              <b>Администратор публикует</b
+              ><span
+                >Проверяет соответствие требованиям университета. После этого
+                проект виден в каталоге, а вы становитесь его менеджером.</span
+              >
+            </li>
+            <li>
+              <b>Соберите команду</b
+              ><span
+                >Участники подают заявки на позиции, вы назначаете интервью и
+                принимаете лучших.</span
+              >
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="roles">
+        <div class="wrap">
+          <h2>Кто что делает</h2>
+          <p class="lead">Права доступа зависят от роли.</p>
+          <div class="who">
+            <div>
+              <b>Гость</b><span>Смотрит открытые проекты без регистрации</span>
+            </div>
+            <div>
+              <b>Пользователь</b
+              ><span>Подаёт заявки и предлагает свои проекты</span>
+            </div>
+            <div>
+              <b>Менеджер проекта</b
+              ><span>Ведёт команду и принимает участников</span>
+            </div>
+            <div>
+              <b>Научный руководитель</b
+              ><span>Даёт научное направление и оценку</span>
+            </div>
+            <div>
+              <b>Администратор</b
+              ><span>Публикует проекты и управляет платформой</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">Учебный прототип. Название UniNexus рабочее.</div>
+    </footer>
+
+    <script>
+      (function () {
+        var btns = document.querySelectorAll(".filters button"),
+          cards = document.querySelectorAll(".card");
+        btns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            btns.forEach(function (x) {
+              x.setAttribute("aria-pressed", x === b ? "true" : "false");
+            });
+            var f = b.getAttribute("data-f");
+            cards.forEach(function (c) {
+              c.classList.toggle(
+                "hidden",
+                f !== "all" && c.getAttribute("data-s") !== f,
+              );
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
